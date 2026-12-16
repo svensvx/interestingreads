@@ -523,8 +523,9 @@ article + .section {
     opacity: var(--o-body);
 }
 
-/* Ghost adds loading, success or error to the form */
-.subscribe.loading button {
+/* Ghost adds loading, success or error to the form; the theme adds waiting while Portal loads */
+.subscribe.loading button,
+.subscribe.waiting button {
     opacity: var(--o-muted);
 }
 
