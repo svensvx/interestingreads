@@ -1,0 +1,20 @@
+{{- /* Copied from svensvx.github.io/mockup/build.ts. Do not edit here. */ -}}
+<script>
+(function () {
+  var root = document.documentElement, theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (e) {}
+  if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  root.dataset.theme = theme;
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-theme-toggle]")) return;
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    var change = function () {
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(change);
+    else change();
+  });
+})();
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>

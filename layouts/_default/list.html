@@ -1,26 +1,20 @@
-<!doctype html>
-<html lang="en">
-  {{ partial "head.html" . }}
-<body>
-  <a class="skip-link" href="#main">Skip to main</a>
-  <main id="main">
-  <div class="content">
-    {{ partial "header.html" . }}
-    <section>
-      <ul reversed class="list">
-        {{ range (.Paginate ( where .Site.RegularPages "Section" "posts" ).ByPublishDate.Reverse).Pages }}
-          {{ if ne .Kind "section" }}
-          <li>
-            <a class="link" href="{{ if .Params.externalLink }}{{ .Params.externalLink }}{{ else }}{{ .Permalink }}{{ end }}" title="{{ .Title }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a>
-            <hr class="hr-list">
-            <time class="g time" datetime="{{ dateFormat "2006-01-02" .Date }}">{{ dateFormat "2006" .Date }}</time>
-          </li>
-          <p class="description">{{ .Description | markdownify | truncate 280 | safeHTML }}</p>
-          {{ end }}
-        {{ end }}
-      </ul>
-    </section>
-  </div>
-</main>
-</body>
-</html>
+{{ define "main" }}
+{{- /* Newest additions first. The description is "**Author** – abstract"; the row shows the abstract, then the author and the year. */ -}}
+<ul class="papers">
+  {{- range (where .Site.RegularPages "Section" "posts").ByPublishDate.Reverse }}
+  {{- $author := "" }}
+  {{- $abstract := .Description }}
+  {{- with findRESubmatch `(?s)^\*\*(.+?)\*\*\s*[–-]\s*(.*)$` .Description 1 }}
+    {{- $author = index (index . 0) 1 }}
+    {{- $abstract = index (index . 0) 2 }}
+  {{- end }}
+  <li class="paper">
+    <div class="paper-text">
+      <a class="paper-title" href="{{ .Params.externalLink | default .RelPermalink }}" target="_blank" rel="noopener">{{ .Title }}</a>
+      <span class="paper-desc">{{ $abstract | markdownify }}</span>
+      <div class="paper-meta">{{ with $author }}<span>{{ . }}</span>{{ end }}<span>{{ .Date.Format "2006" }}</span></div>
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{ end }}

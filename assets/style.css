@@ -1,0 +1,587 @@
+/* Copied from svensvx.github.io/mockup/style.css by mockup/build.ts. Do not edit here. */
+/* Shared design for svenschnieders.com, unfashionable.blog and interestingreads.net.
+   Font sizes: 0.75, 0.875, 0.9375 and 1rem; only posts add 1.0625, 1.25 and 1.375rem for long reading.
+   Grey text uses the four opacity steps below. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #fafaf9;
+    --ink: #16171a;
+    --column: min(calc(72ch - 4rem), calc(100vw - 4rem));
+    --o-body: 0.9;
+    --o-soft: 0.7;
+    --o-subtle: 0.6;
+    --o-muted: 0.5;
+    --tile: color-mix(in srgb, var(--ink) 5%, transparent);
+    --ring: 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+    --hairline: color-mix(in srgb, var(--ink) 10%, transparent);
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --bg: #1a1818;
+    --ink: #a2a2a2;
+    color-scheme: dark;
+}
+
+html {
+    background: var(--bg);
+    scrollbar-gutter: stable;
+}
+
+/* --gh-font-body and --gh-font-heading come from Ghost's font setting; the other sites use the system font */
+body {
+    font-family: var(
+        --gh-font-body,
+        -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+        "Helvetica Neue", Helvetica, Arial, sans-serif
+    );
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--gh-font-heading, inherit);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Links in text have a light underline; titles get an underline on hover */
+.bio a,
+.prose a,
+.nav a,
+.paper-title {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.15em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 0.16s ease;
+}
+
+.paper-title {
+    text-decoration-color: transparent;
+}
+
+.bio a:hover,
+.prose a:hover,
+.nav a:hover,
+.nav a[aria-current="page"],
+.paper-title:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Grey links and buttons become full colour on hover */
+.icon-btn,
+.crumb,
+.more,
+.foot-icons a {
+    opacity: var(--o-subtle);
+    transition: opacity 0.16s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible,
+.crumb:hover,
+.more:hover,
+.foot-icons a:hover {
+    opacity: 1;
+}
+
+.icon {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+    display: none;
+}
+
+main {
+    width: var(--column);
+    margin: 4rem auto 2rem;
+}
+
+/* Header: the title on the left, the links and the theme button on the right, on one line.
+   It wraps only below about 300 px, where the links do not fit next to the title. */
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.75rem;
+}
+
+.top:has(+ .bio) {
+    margin-bottom: 1.35rem;
+}
+
+.mast {
+    flex: 1 1 0;
+    min-width: min-content;
+    text-wrap: balance;
+}
+
+.name {
+    font-size: 1rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.tagline {
+    display: block;
+    margin-top: 0.1rem;
+    opacity: var(--o-muted);
+}
+
+.top--tagline {
+    align-items: baseline;
+}
+
+.top--tagline .icon-btn {
+    position: relative;
+    top: 0.15rem;
+}
+
+.nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+}
+
+.icon-btn {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+}
+
+/* Home: intro and picture */
+.bio {
+    margin-bottom: 1.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    opacity: var(--o-body);
+    text-wrap: pretty;
+}
+
+.bio p + p {
+    margin-top: 1em;
+}
+
+.hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 2.75rem;
+    border-radius: 0.6rem;
+    box-shadow: var(--ring);
+}
+
+/* Sections */
+.section + .section {
+    margin-top: 2.75rem;
+}
+
+.section-heading {
+    margin-bottom: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+}
+
+/* The row for every list: an optional 72x48 picture, the title, a description and a meta line */
+.papers {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.paper {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.pic {
+    flex: none;
+    width: 4.5rem;
+    height: 3rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--tile);
+    box-shadow: var(--ring);
+}
+
+.pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.paper-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.paper-title {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: -0.012em;
+}
+
+.paper-desc {
+    line-height: 1.25rem;
+    opacity: var(--o-soft);
+    text-wrap: pretty;
+}
+
+.paper-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.65rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-variant-numeric: tabular-nums;
+    opacity: var(--o-subtle);
+}
+
+/* Links with a chevron: "‹ Unfashionable" on the post page, "More ›" on the home page */
+.crumb,
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.crumb .icon,
+.more .icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.more {
+    margin-top: 1rem;
+}
+
+/* Posts and pages */
+.post-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+}
+
+.post-title .sub {
+    font-weight: 400;
+    opacity: var(--o-muted);
+}
+
+.post-meta {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+    opacity: var(--o-subtle);
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.4;
+    object-fit: cover;
+    margin: 2.5rem 0 3rem;
+    border-radius: 0.6rem;
+    box-shadow: var(--ring);
+}
+
+/* Text of pages, in the size of the home page intro; posts (Ghost's post-template) use larger text */
+.prose {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.post-template .prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+.prose p,
+.prose blockquote,
+.prose ul,
+.prose ol {
+    margin-bottom: 1em;
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose :is(h1, h2, h3, h4) {
+    margin: 2.4rem 0 0.8rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.prose :is(h3, h4) {
+    font-size: 1.0625rem;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.3rem;
+}
+
+.prose sup {
+    line-height: 0;
+}
+
+.prose li + li {
+    margin-top: 0.3rem;
+}
+
+.prose figure {
+    margin: 2rem 0;
+}
+
+.prose img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+    box-shadow: var(--ring);
+}
+
+.prose figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    text-align: center;
+    opacity: var(--o-subtle);
+}
+
+/* Ghost cards: wide and full-width pictures stay in the column; embeds are centred */
+.prose .kg-width-wide,
+.prose .kg-width-full {
+    width: 100%;
+}
+
+.prose .kg-embed-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.prose iframe {
+    max-width: 100%;
+}
+
+.prose blockquote {
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--hairline);
+    opacity: var(--o-soft);
+}
+
+/* Bookshelf (Ghost puts page-bookshelf on the body): the year sits in the picture column of the rows */
+.page-bookshelf .prose {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+}
+
+.page-bookshelf .prose > * {
+    grid-column: 1 / -1;
+}
+
+.page-bookshelf .prose > h3 {
+    grid-column: 1;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    opacity: var(--o-subtle);
+}
+
+.page-bookshelf .prose > ul {
+    grid-column: 2;
+    margin-bottom: 1.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.page-bookshelf .prose li + li {
+    margin-top: 0.25rem;
+}
+
+/* The mockup shows only the start of the post */
+.prose-fade {
+    position: relative;
+    max-height: 64rem;
+    overflow: hidden;
+}
+
+.prose-fade::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 8rem;
+    background: linear-gradient(transparent, var(--bg));
+}
+
+.rule,
+.prose hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+}
+
+/* Ghost newsletter form */
+.subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.subscribe p {
+    flex-basis: 100%;
+    font-size: 0.9375rem;
+    opacity: var(--o-body);
+}
+
+.subscribe input,
+.subscribe button {
+    height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+.subscribe input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding: 0 0.75rem;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--hairline);
+}
+
+.subscribe input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.subscribe button {
+    padding: 0 0.9rem;
+    font: inherit;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--ink);
+    border: 0;
+    cursor: pointer;
+}
+
+.subscribe button:hover {
+    opacity: var(--o-body);
+}
+
+/* Ghost adds loading, success or error to the form */
+.subscribe.loading button {
+    opacity: var(--o-muted);
+}
+
+.subscribe-message {
+    display: none;
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    opacity: var(--o-subtle);
+}
+
+.subscribe.success .subscribe-message--success,
+.subscribe.error .subscribe-message--error {
+    display: block;
+}
+
+/* Footer */
+.foot {
+    width: var(--column);
+    margin: 4rem auto 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.foot-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.foot-icons a {
+    display: inline-flex;
+}
+
+.foot-meta {
+    opacity: var(--o-muted);
+}
+
+@media (max-width: 40rem) {
+    main {
+        margin-top: 2.5rem;
+    }
+}
+
+/* Narrow phones (iPhone SE 1st generation, 320 px): less space at the sides and in the header */
+@media (max-width: 22rem) {
+    :root {
+        --column: calc(100vw - 2.5rem);
+    }
+
+    .top {
+        gap: 0.75rem;
+    }
+
+    .nav {
+        gap: 1rem;
+    }
+}

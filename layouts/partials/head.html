@@ -1,21 +1,18 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Liste - {{ .Site.BaseURL }}">
+  <meta name="author" content="Sven Schnieders">
   <title>{{ if eq .IsHome true }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ if ne .Description "" }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ template "_internal/opengraph.html" . }}
   {{ template "_internal/schema.html" . }}
   {{ template "_internal/twitter_cards.html" . }}
   <link rel="canonical" href="{{ .Permalink | absURL }}">
-  <link rel="dns-prefetch" href="https://www.google-analytics.com">
-  <link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
   <link rel="alternate" type="application/atom+xml" title="{{ .Site.Title }}" href="{{ .Site.BaseURL }}atom.xml" />
   <link rel="alternate" type="application/json" title="{{ .Site.Title }}" href="{{ .Site.BaseURL }}feed.json" />
   <link rel="shortcut icon" type="image/svg+xml" href="https://www.svgrepo.com/show/109705/open-book.svg">
-  {{ $styles := resources.Get "scss/styles.scss" | toCSS (dict "outputStyle" "compressed") | minify }}
-  <style>{{ $styles.Content | safeCSS }}</style>
+  {{ with resources.Get "style.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
+  {{ partial "head-scripts.html" . }}
   <script defer src="https://analytics.svxhost.com/script.js" data-website-id="678f720a-bab6-449b-8645-3655bbb36aec"></script>
   {{ if .IsHome -}}
 <script type="application/ld+json">
@@ -30,7 +27,7 @@
 }
 </script>
 {{ else if .IsPage }}
-{{ $author :=  or (.Params.author) (.Site.Author.name) }}
+{{ $author :=  or (.Params.author) (.Site.Params.author) }}
 {{ $org_name :=  .Site.Title }}
 <script type="application/ld+json">
 {

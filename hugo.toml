@@ -1,15 +1,8 @@
 baseURL = 'https://svensvx.github.io/interestingreads/'
 languageCode = 'en-us'
 title = 'Interesting Reads'
-minify = true
 disableHugoGeneratorInject = true
-
-[pagination]
-  pagerSize = 999
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
+disableKinds = ["taxonomy", "term"]
 
 [privacy]
   [privacy.disqus]
@@ -53,15 +46,3 @@ disableHugoGeneratorInject = true
   filename = "sitemap.xml"
   priority = 0.5
 
-[menu]
-  [[menu.main]]
-    identifier = "index"
-    name       = "Index"
-    url        = "/"
-    weight     = -111
-
-  [[menu.main]]
-    identifier = "about"
-    name       = "About"
-    url        = "/about/"
-    weight     = -20
