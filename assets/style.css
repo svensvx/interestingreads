@@ -208,7 +208,8 @@ main {
 }
 
 /* Sections */
-.section + .section {
+.section + .section,
+article + .section {
     margin-top: 2.75rem;
 }
 
@@ -466,7 +467,6 @@ main {
     background: linear-gradient(transparent, var(--bg));
 }
 
-.rule,
 .prose hr {
     margin: 3rem 0;
     border: 0;
