@@ -20,3 +20,4 @@ Hugo site for https://interestingreads.net: a list of interesting writings curat
 ## Gotchas
 - Keep the templates compatible with Hugo 0.145.0 (the deploy version) and with the current Hugo. Removed in newer versions: the `minify` config key and `.Site.Author`.
 - List links open in a new tab, as before the redesign.
+- Do not commit `public/` or `resources/`. The deploy builds into `public/` without emptying it first, so committed files stay online (old tag pages did until December 2026).
